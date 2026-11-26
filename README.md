@@ -1,190 +1,82 @@
-# college-student-portal
-A Java full-stack student management web application.
+# 🎓 College Student Portal
 
-import java.util.ArrayList;
-import java.util.Scanner;
+A simple and user-friendly web application designed to help students access academic information in one place. The portal provides student details, attendance records, marks, and important announcements through an easy-to-use interface.
 
-class Student {
-    int rollNo;
-    String name;
-    String department;
-    double mark;
+## 🚀 Features
 
-    Student(int rollNo, String name,
-            String department, double mark) {
-        this.rollNo = rollNo;
-        this.name = name;
-        this.department = department;
-        this.mark = mark;
-    }
+- Student Profile Dashboard
+- Attendance Tracking
+- Marks and Academic Performance Display
+- Announcements Section
+- Clean and Responsive User Interface
+- Easy Navigation
 
-    void display() {
-        System.out.println("Roll No: " + rollNo);
-        System.out.println("Name: " + name);
-        System.out.println("Department: " + department);
-        System.out.println("Mark: " + mark);
-        System.out.println("-------------------");
-    }
-}
+## 🛠️ Technologies Used
 
-public class StudentManagement {
+- HTML5
+- CSS3
+- JavaScript (Optional for future enhancements)
 
-    static ArrayList<Student> students =
-            new ArrayList<>();
+## 📂 Project Structure
 
-    static Scanner sc = new Scanner(System.in);
+```
+college-student-portal/
+│
+├── index.html
+├── style.css
+├── script.js
+└── README.md
+```
 
-    public static void main(String[] args) {
+## 📸 Screenshots
 
-        int choice;
+Add screenshots of your project here.
 
-        do {
-            System.out.println("\n===== STUDENT MANAGEMENT SYSTEM =====");
-            System.out.println("1. Add Student");
-            System.out.println("2. View Students");
-            System.out.println("3. Search Student");
-            System.out.println("4. Update Student");
-            System.out.println("5. Delete Student");
-            System.out.println("6. Exit");
+## ⚙️ Installation
 
-            System.out.print("Enter your choice: ");
-            choice = sc.nextInt();
+1. Clone the repository:
 
-            switch (choice) {
+```bash
+git clone https://github.com/kavya0212007/college-student-portal.git
+```
 
-                case 1:
-                    addStudent();
-                    break;
+2. Navigate to the project folder:
 
-                case 2:
-                    viewStudents();
-                    break;
+```bash
+cd college-student-portal
+```
 
-                case 3:
-                    searchStudent();
-                    break;
+3. Open `index.html` in your browser.
 
-                case 4:
-                    updateStudent();
-                    break;
+## 🌐 Live Demo
 
-                case 5:
-                    deleteStudent();
-                    break;
+Deployed Application:
 
-                case 6:
-                    System.out.println("Thank you!");
-                    break;
+```text
+https://college-student-portal-kavya0212007.vercel.app
+```
 
-                default:
-                    System.out.println("Invalid choice!");
-            }
+## 🎯 Future Enhancements
 
-        } while (choice != 6);
+- Student Login Authentication
+- Faculty Dashboard
+- Assignment Submission Portal
+- Exam Timetable Management
+- Online Fee Payment Integration
+- Database Connectivity
 
-        sc.close();
-    }
+## 👩‍💻 Author
 
-    static void addStudent() {
+**Kavya Prabakaran**
 
-        System.out.print("Enter Roll Number: ");
-        int roll = sc.nextInt();
-        sc.nextLine();
+GitHub: https://github.com/kavya0212007
 
-        if (findStudent(roll) != null) {
-            System.out.println("Roll number already exists!");
-            return;
-        }
+LinkedIn: Add your LinkedIn profile link here
 
-        System.out.print("Enter Name: ");
-        String name = sc.nextLine();
+## 📜 License
 
-        System.out.print("Enter Department: ");
-        String dept = sc.nextLine();
+This project is developed for educational and learning purposes.
 
-        System.out.print("Enter Mark: ");
-        double mark = sc.nextDouble();
+---
 
-        students.add(new Student(roll, name, dept, mark));
-
-        System.out.println("Student added successfully!");
-    }
-
-    static void viewStudents() {
-
-        if (students.isEmpty()) {
-            System.out.println("No student records found.");
-            return;
-        }
-
-        for (Student s : students) {
-            s.display();
-        }
-    }
-
-    static Student findStudent(int roll) {
-
-        for (Student s : students) {
-            if (s.rollNo == roll) {
-                return s;
-            }
-        }
-
-        return null;
-    }
-
-    static void searchStudent() {
-
-        System.out.print("Enter Roll Number: ");
-        int roll = sc.nextInt();
-
-        Student s = findStudent(roll);
-
-        if (s != null) {
-            s.display();
-        } else {
-            System.out.println("Student not found!");
-        }
-    }
-
-    static void updateStudent() {
-
-        System.out.print("Enter Roll Number: ");
-        int roll = sc.nextInt();
-        sc.nextLine();
-
-        Student s = findStudent(roll);
-
-        if (s != null) {
-
-            System.out.print("Enter New Name: ");
-            s.name = sc.nextLine();
-
-            System.out.print("Enter New Department: ");
-            s.department = sc.nextLine();
-
-            System.out.print("Enter New Mark: ");
-            s.mark = sc.nextDouble();
-
-            System.out.println("Updated successfully!");
-
-        } else {
-            System.out.println("Student not found!");
-        }
-    }
-
-    static void deleteStudent() {
-
-        System.out.print("Enter Roll Number: ");
-        int roll = sc.nextInt();
-
-        Student s = findStudent(roll);
-
-        if (s != null) {
-            students.remove(s);
-            System.out.println("Deleted successfully!");
-        } else {
-            System.out.println("Student not found!");
-        }
-    }
-}
+⭐ If you like this project, consider giving it a star on GitHub!
